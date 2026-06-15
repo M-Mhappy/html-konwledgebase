@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript 入门教程 - 小白也能快速上手</title>
+<style>
+  /* ===== 全局 ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  /* ===== 头部 ===== */
+  header {
+    background: linear-gradient(135deg, #f7b731 0%, #f39c12 100%);
+    color: #fff;
+    padding: 50px 40px 40px;
+    border-radius: 16px 16px 0 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: "JS";
+    position: absolute;
+    right: -20px; bottom: -30px;
+    font-size: 160px;
+    font-weight: 900;
+    opacity: 0.12;
+    line-height: 1;
+    pointer-events: none;
+  }
+  header h1 { font-size: 2.4rem; margin-bottom: 8px; letter-spacing: 1px; }
+  header p  { font-size: 1.1rem; opacity: 0.92; }
+
+  /* ===== 导航标签 ===== */
+  .nav-bar {
+    background: #fff;
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 2px solid #eee;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .nav-bar a {
+    text-decoration: none;
+    color: #555;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    background: #f5f5f5;
+  }
+  .nav-bar a:hover { background: #f7b731; color: #fff; }
+
+  /* ===== 主体 ===== */
+  main {
+    background: #fff;
+    padding: 30px 40px 50px;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    margin-bottom: 30px;
+  }
+
+  /* ===== 卡片 ===== */
+  .lesson-card {
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    transition: 0.2s;
+    background: #fafbfc;
+  }
+  .lesson-card:hover {
+    border-color: #f7b731;
+    box-shadow: 0 4px 14px rgba(247,183,49,0.15);
+  }
+  .lesson-card .number {
+    display: inline-block;
+    width: 32px; height: 32px;
+    background: #f7b731;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 32px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-right: 10px;
+  }
+  .lesson-card h2 {
+    display: inline;
+    font-size: 1.2rem;
+    vertical-align: middle;
+  }
+  .lesson-card .desc {
+    margin: 10px 0 0 0;
+    color: #444;
+  }
+  .lesson-card .code-block {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-top: 12px;
+    font-family: "Fira Code", "Cascadia Code", "Consolas", monospace;
+    font-size: 0.9rem;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  /* 代码语法高亮色（手动标记） */
+  .kw   { color: #cba6f7; }  /* 关键字 */
+  .str  { color: #a6e3a1; }  /* 字符串 */
+  .num  { color: #fab387; }  /* 数字 */
+  .cmt  { color: #6c7086; }  /* 注释 */
+  .fn   { color: #89b4fa; }  /* 函数名 */
+  .var  { color: #f38ba8; }  /* 变量 */
+  .op   { color: #89dceb; }  /* 运算符 */
+  .prop { color: #94e2d5; }  /* 属性 */
+  .builtin { color: #f9e2af; } /* 内置 */
+
+  /* ===== 章节标题 ===== */
+  .section-title {
+    font-size: 1.5rem;
+    margin: 36px 0 18px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #f7b731;
+    display: inline-block;
+  }
+
+  /* ===== 小提示 ===== */
+  .tip {
+    background: #fffbe6;
+    border-left: 4px solid #f7b731;
+    padding: 12px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 18px 0;
+    font-size: 0.95rem;
+  }
+
+  /* ===== 运行区 ===== */
+  .playground {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    border: 1px dashed #ccc;
+  }
+  .playground h3 { margin-bottom: 10px; font-size: 1.05rem; color: #555; }
+  .playground button {
+    background: #f7b731;
+    color: #fff;
+    border: none;
+    padding: 8px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    margin: 4px 6px 4px 0;
+  }
+  .playground button:hover { background: #e6a820; transform: translateY(-1px); }
+  .playground button.secondary { background: #6c757d; }
+  .playground button.secondary:hover { background: #5a6268; }
+  .playground .output {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    min-height: 32px;
+    font-family: monospace;
+    white-space: pre-wrap;
+  }
+
+  /* ===== 页脚 ===== */
+  footer {
+    text-align: center;
+    color: #999;
+    font-size: 0.9rem;
+    padding: 20px 0;
+  }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    header { padding: 30px 20px; }
+    header h1 { font-size: 1.6rem; }
+    main { padding: 20px 16px; }
+    .lesson-card { padding: 16px; }
+    .lesson-card .code-block { font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- ==================== 头部 ==================== -->
+<header>
+  <h1>🚀 JavaScript 入门教程</h1>
+  <p>覆盖 20+ 个核心知识点 · 附可运行示例 · 小白友好的第一份 JS 指南</p>
+</header>
+
+<!-- ==================== 导航 ==================== -->
+<div class="nav-bar" id="top">
+  <a href="#var">变量</a>
+  <a href="#type">数据类型</a>
+  <a href="#string">字符串</a>
+  <a href="#template">模板字符串</a>
+  <a href="#op">运算符</a>
+  <a href="#if">条件判断</a>
+  <a href="#ternary">三元</a>
+  <a href="#switch">switch</a>
+  <a href="#array">数组</a>
+  <a href="#array-method">数组方法</a>
+  <a href="#object">对象</a>
+  <a href="#func">函数</a>
+  <a href="#arrow">箭头函数</a>
+  <a href="#for">循环</a>
+  <a href="#dom">DOM</a>
+  <a href="#event">事件</a>
+  <a href="#timer">定时器</a>
+  <a href="#math">Math</a>
+  <a href="#json">JSON</a>
+  <a href="#destruct">解构</a>
+  <a href="#spread">展开</a>
+  <a href="#try">异常</a>
+</div>
+
+<!-- ==================== 主体 ==================== -->
+<main>
+
+<!-- ===== 开始提示 ===== -->
+<div class="tip">
+  💡 <strong>怎么用？</strong> 每个知识点都有「说明 + 代码示例」。拉到页面底部还有一个 <strong>互动练手区</strong>，可以边改边运行！
+</div>
+
+<!-- ============================================================ -->
+<h2 class="section-title">📦 基础语法</h2>
+
+<!-- 1. 变量 -->
+<div class="lesson-card" id="var">
+  <span class="number">1</span><h2>变量声明 — <code>let</code> / <code>const</code></h2>
+  <div class="desc">
+    <code>let</code> 用于可变的量，<code>const</code> 用于不可变的量（常量）。<br>
+    老式的 <code>var</code> 已不推荐，建议只用 <code>let</code> 和 <code>const</code>。
+  </div>
+  <div class="code-block"><span class="kw">let</span> name = <span class="str">"小明"</span>;
+name = <span class="str">"小红"</span>;       <span class="cmt">// ✅ let 可以重新赋值</span>
+
+<span class="kw">const</span> pi = <span class="num">3.14</span>;
+pi = <span class="num">3</span>;                  <span class="cmt">// ❌ const 不能重新赋值</span></div>
+</div>
+
+<!-- 2. 数据类型 -->
+<div class="lesson-card" id="type">
+  <span class="number">2</span><h2>基本数据类型</h2>
+  <div class="desc">
+    JavaScript 中值有几种常见类型：数字、字符串、布尔、空值、未定义。
+  </div>
+  <div class="code-block"><span class="kw">const</span> age      = <span class="num">25</span>;               <span class="cmt">// 🔢 数字 (Number)</span>
+<span class="kw">const</span> price    = <span class="num">19.9</span>;             <span class="cmt">// 🔢 浮点数也是 Number</span>
+<span class="kw">const</span> greeting = <span class="str">"你好"</span>;           <span class="cmt">// 🔤 字符串 (String)</span>
+<span class="kw">const</span> isOk     = <span class="kw">true</span>;              <span class="cmt">// ✅ 布尔 (Boolean)</span>
+<span class="kw">const</span> empty    = <span class="kw">null</span>;              <span class="cmt">// 🚫 空 (null)</span>
+<span class="kw">let</span> notSet;                         <span class="cmt">// ❓ 未定义 (undefined)</span>
+
+<span class="builtin">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> age);       <span class="cmt">// → "number"</span></div>
+</div>
+
+<!-- 3. 字符串操作 -->
+<div class="lesson-card" id="string">
+  <span class="number">3</span><h2>字符串常用操作</h2>
+  <div class="desc">
+    拼接、长度、大小写转换、包含判断……字符串是开发中最常用的类型之一。
+  </div>
+  <div class="code-block"><span class="kw">const</span> s = <span class="str">"Hello World"</span>;
+s.<span class="prop">length</span>;                 <span class="cmt">// → 11</span>
+s.<span class="fn">toUpperCase</span>();          <span class="cmt">// → "HELLO WORLD"</span>
+s.<span class="fn">toLowerCase</span>();          <span class="cmt">// → "hello world"</span>
+s.<span class="fn">includes</span>(<span class="str">"World"</span>);     <span class="cmt">// → true</span>
+s.<span class="fn">slice</span>(<span class="num">0</span>, <span class="num">5</span>);            <span class="cmt">// → "Hello"</span>
+<span class="str">"你好"</span> + <span class="str">" " + "JS"</span>;       <span class="cmt">// → "你好 JS"</span></div>
+</div>
+
+<!-- 4. 模板字符串 -->
+<div class="lesson-card" id="template">
+  <span class="number">4</span><h2>模板字符串（反引号）</h2>
+  <div class="desc">
+    用反引号 <code>`</code> 包裹，支持换行和内嵌表达式 <code>${}</code>，比加号拼接更清爽。
+  </div>
+  <div class="code-block"><span class="kw">const</span> name = <span class="str">"小明"</span>;
+<span class="kw">const</span> age  = <span class="num">18</span>;
+
+<span class="kw">const</span> msg = <span class="str">`我叫 <span class="var">${name}</span>，今年 <span class="var">${age}</span> 岁。`</span>;
+<span class="cmt">// → "我叫 小明，今年 18 岁。"</span>
+
+<span class="cmt">// 支持换行</span>
+<span class="kw">const</span> html = <span class="str">`</span>
+<span class="str">  &lt;div&gt;</span>
+<span class="str">    &lt;h2&gt;<span class="var">${name}</span>&lt;/h2&gt;</span>
+<span class="str">  &lt;/div&gt;</span>
+<span class="str">`</span>;</div>
+</div>
+
+<!-- 5. 运算符 -->
+<div class="lesson-card" id="op">
+  <span class="number">5</span><h2>运算符</h2>
+  <div class="desc">
+    算术 <code>+ - * / %</code>、比较 <code>=== !== &gt; &lt;</code>、逻辑 <code>&& || !</code>。<br>
+    <strong>永远用 <code>===</code> 而非 <code>==</code></strong>，它不会自动转换类型。
+  </div>
+  <div class="code-block"><span class="cmt">// 算术</span>
+<span class="num">10</span> + <span class="num">3</span>   <span class="cmt">// → 13</span>
+<span class="num">10</span> % <span class="num">3</span>   <span class="cmt">// → 1（取余）</span>
+
+<span class="cmt">// 比较（=== 是严格相等）</span>
+<span class="str">"5"</span> === <span class="num">5</span>  <span class="cmt">// → false（类型不同）</span>
+<span class="str">"5"</span> == <span class="num">5</span>   <span class="cmt">// → true（不推荐，会类型转换）</span>
+
+<span class="cmt">// 逻辑</span>
+<span class="kw">true</span> && <span class="kw">false</span>  <span class="cmt">// → false</span>
+<span class="kw">true</span> || <span class="kw">false</span>  <span class="cmt">// → true</span>
+!<span class="kw">true</span>            <span class="cmt">// → false</span></div>
+</div>
+
+<!-- 6. 条件判断 -->
+<div class="lesson-card" id="if">
+  <span class="number">6</span><h2><code>if / else</code> 条件判断</h2>
+  <div class="desc">
+    根据条件执行不同代码块，是程序做「决策」的基础。
+  </div>
+  <div class="code-block"><span class="kw">const</span> score = <span class="num">85</span>;
+
+<span class="kw">if</span> (score >= <span class="num">90</span>) {
+  <span class="builtin">console</span>.<span class="fn">log</span>(<span class="str">"优秀"</span>);
+} <span class="kw">else if</span> (score >= <span class="num">60</span>) {
+  <span class="builtin">console</span>.<span class="fn">log</span>(<span class="str">"及格"</span>);
+} <span class="kw">else</span> {
+  <span class="builtin">console</span>.<span class="fn">log</span>(<span class="str">"不及格"</span>);
+}
+<span class="cmt">// → "及格"</span></div>
+</div>
+
+<!-- 7. 三元运算符 -->
+<div class="lesson-card" id="ternary">
+  <span class="number">7</span><h2>三元运算符 <code>? :</code></h2>
+  <div class="desc">
+    <code>条件 ? 值1 : 值2</code> —— 简洁版 if/else，适合简单的二选一赋值。
+  </div>
+  <div class="code-block"><span class="kw">const</span> age = <span class="num">20</span>;
+<span class="kw">const</span> msg = age >= <span class="num">18</span> ? <span class="str">"已成年"</span> : <span class="str">"未成年"</span>;
+<span class="cmt">// → "已成年"</span></div>
+</div>
+
+<!-- 8. switch -->
+<div class="lesson-card" id="switch">
+  <span class="number">8</span><h2><code>switch</code> 多分支</h2>
+  <div class="desc">
+    当有多个固定值需要判断时，<code>switch</code> 比一堆 <code>if/else</code> 更清晰。
+  </div>
+  <div class="code-block"><span class="kw">const</span> day = <span class="num">3</span>;
+<span class="kw">let</span> dayName;
+
+<span class="kw">switch</span> (day) {
+  <span class="kw">case</span> <span class="num">1</span>: dayName = <span class="str">"周一"</span>; <span class="kw">break</span>;
+  <span class="kw">case</span> <span class="num">2</span>: dayName = <span class="str">"周二"</span>; <span class="kw">break</span>;
+  <span class="kw">case</span> <span class="num">3</span>: dayName = <span class="str">"周三"</span>; <span class="kw">break</span>;
+  <span class="kw">default</span>:  dayName = <span class="str">"未知"</span>;
+}
+<span class="cmt">// → "周三"</span></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="section-title">🧩 数据容器</h2>
+
+<!-- 9. 数组 -->
+<div class="lesson-card" id="array">
+  <span class="number">9</span><h2>数组 — 有序列表</h2>
+  <div class="desc">
+    用 <code>[]</code> 创建，从下标 0 开始访问。可放不同类型的数据。
+  </div>
+  <div class="code-block"><span class="kw">const</span> fruits = [<span class="str">"苹果"</span>, <span class="str">"香蕉"</span>, <span class="str">"橘子"</span>];
+fruits[<span class="num">0</span>];               <span class="cmt">// → "苹果"</span>
+fruits.<span class="prop">length</span>;           <span class="cmt">// → 3</span>
+fruits.<span class="fn">push</span>(<span class="str">"葡萄"</span>);       <span class="cmt">// 末尾添加</span>
+fruits.<span class="fn">pop</span>();              <span class="cmt">// 删除末尾</span>
+fruits.<span class="fn">indexOf</span>(<span class="str">"香蕉"</span>);    <span class="cmt">// → 1</span></div>
+</div>
+
+<!-- 10. 数组常用方法 -->
+<div class="lesson-card" id="array-method">
+  <span class="number">10</span><h2>数组遍历与变换</h2>
+  <div class="desc">
+    <code>forEach</code> 遍历、<code>map</code> 映射、<code>filter</code> 过滤——日常开发最常用的三个方法。
+  </div>
+  <div class="code-block"><span class="kw">const</span> nums = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>];
+
+<span class="cmt">// forEach — 遍历</span>
+nums.<span class="fn">forEach</span>(n => <span class="builtin">console</span>.<span class="fn">log</span>(n));
+
+<span class="cmt">// map — 每个元素做变换，返回新数组</span>
+<span class="kw">const</span> doubled = nums.<span class="fn">map</span>(n => n * <span class="num">2</span>);
+<span class="cmt">// → [2, 4, 6, 8]</span>
+
+<span class="cmt">// filter — 过滤出符合条件的元素</span>
+<span class="kw">const</span> evens = nums.<span class="fn">filter</span>(n => n % <span class="num">2</span> === <span class="num">0</span>);
+<span class="cmt">// → [2, 4]</span></div>
+</div>
+
+<!-- 11. 对象 -->
+<div class="lesson-card" id="object">
+  <span class="number">11</span><h2>对象 — 键值对集合</h2>
+  <div class="desc">
+    用 <code>{}</code> 创建，通过 <code>.</code> 或 <code>["key"]</code> 访问属性。适合描述「一个事物」的多个特征。
+  </div>
+  <div class="code-block"><span class="kw">const</span> user = {
+  name: <span class="str">"小明"</span>,
+  age:  <span class="num">18</span>,
+  isStudent: <span class="kw">true</span>
+};
+
+user.<span class="prop">name</span>;               <span class="cmt">// → "小明"</span>
+user[<span class="str">"age"</span>];             <span class="cmt">// → 18</span>
+user.<span class="prop">city</span> = <span class="str">"北京"</span>;       <span class="cmt">// 新增属性</span>
+
+<span class="cmt">// 对象数组 — 非常常见</span>
+<span class="kw">const</span> users = [
+  { name: <span class="str">"小明"</span>, age: <span class="num">18</span> },
+  { name: <span class="str">"小红"</span>, age: <span class="num">20</span> }
+];</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="section-title">⚡ 函数与流程</h2>
+
+<!-- 12. 函数 -->
+<div class="lesson-card" id="func">
+  <span class="number">12</span><h2>函数声明</h2>
+  <div class="desc">
+    函数是可复用的代码块。用 <code>function</code> 关键字定义，通过 <code>return</code> 返回值。
+  </div>
+  <div class="code-block"><span class="cmt">// 定义</span>
+<span class="kw">function</span> <span class="fn">add</span>(a, b) {
+  <span class="kw">return</span> a + b;
+}
+
+<span class="cmt">// 调用</span>
+<span class="kw">const</span> result = <span class="fn">add</span>(<span class="num">3</span>, <span class="num">5</span>);   <span class="cmt">// → 8</span>
+
+<span class="cmt">// 不写 return 返回 undefined</span>
+<span class="kw">function</span> <span class="fn">sayHi</span>(name) {
+  <span class="builtin">console</span>.<span class="fn">log</span>(<span class="str">`你好，<span class="var">${name}</span>！`</span>);
+}</div>
+</div>
+
+<!-- 13. 箭头函数 -->
+<div class="lesson-card" id="arrow">
+  <span class="number">13</span><h2>箭头函数 <code>=&gt;</code></h2>
+  <div class="desc">
+    更简洁的函数写法。如果只有一行且一个返回值，可以省略 <code>{}</code> 和 <code>return</code>。
+  </div>
+  <div class="code-block"><span class="cmt">// 完整写法</span>
+<span class="kw">const</span> <span class="fn">add</span> = (a, b) => { <span class="kw">return</span> a + b; };
+
+<span class="cmt">// 简写（一个表达式时自动 return）</span>
+<span class="kw">const</span> <span class="fn">add2</span> = (a, b) => a + b;
+
+<span class="cmt">// 一个参数可省略括号</span>
+<span class="kw">const</span> <span class="fn">double</span> = n => n * <span class="num">2</span>;
+
+<span class="cmt">// 无参数要写括号</span>
+<span class="kw">const</span> <span class="fn">hello</span> = () => <span class="builtin">console</span>.<span class="fn">log</span>(<span class="str">"Hello!"</span>);</div>
+</div>
+
+<!-- 14. 循环 -->
+<div class="lesson-card" id="for">
+  <span class="number">14</span><h2>循环 — <code>for</code> / <code>while</code></h2>
+  <div class="desc">
+    重复执行代码。遍历数组最常用 <code>for...of</code>，传统 <code>for</code> 用于需要索引的场景。
+  </div>
+  <div class="code-block"><span class="cmt">// for 传统</span>
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++) {
+  <span class="builtin">console</span>.<span class="fn">log</span>(i);   <span class="cmt">// 0, 1, 2, 3, 4</span>
+}
+
+<span class="cmt">// for...of（遍历数组）⭐ 推荐</span>
+<span class="kw">const</span> colors = [<span class="str">"红"</span>, <span class="str">"绿"</span>, <span class="str">"蓝"</span>];
+<span class="kw">for</span> (<span class="kw">const</span> color <span class="kw">of</span> colors) {
+  <span class="builtin">console</span>.<span class="fn">log</span>(color);
+}
+
+<span class="cmt">// while</span>
+<span class="kw">let</span> count = <span class="num">0</span>;
+<span class="kw">while</span> (count &lt; <span class="num">3</span>) {
+  count++;
+}</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="section-title">🌐 浏览器与交互</h2>
+
+<!-- 15. DOM 操作 -->
+<div class="lesson-card" id="dom">
+  <span class="number">15</span><h2>DOM 操作 — 修改网页内容</h2>
+  <div class="desc">
+    <code>document.querySelector</code> 是最常用的获取元素方法。拿到元素后可以改内容、改样式。
+  </div>
+  <div class="code-block"><span class="cmt">// 获取元素</span>
+<span class="kw">const</span> title = <span class="builtin">document</span>.<span class="fn">querySelector</span>(<span class="str">"h1"</span>);
+<span class="kw">const</span> btn   = <span class="builtin">document</span>.<span class="fn">querySelector</span>(<span class="str">"#myBtn"</span>);
+<span class="kw">const</span> items = <span class="builtin">document</span>.<span class="fn">querySelectorAll</span>(<span class="str">".item"</span>);
+
+<span class="cmt">// 修改内容</span>
+title.<span class="prop">textContent</span> = <span class="str">"新标题"</span>;
+title.<span class="prop">innerHTML</span>    = <span class="str">"&lt;em&gt;新标题&lt;/em&gt;"</span>;
+
+<span class="cmt">// 修改样式</span>
+title.<span class="prop">style</span>.<span class="prop">color</span> = <span class="str">"red"</span>;
+title.<span class="prop">classList</span>.<span class="fn">add</span>(<span class="str">"highlight"</span>);</div>
+</div>
+
+<!-- 16. 事件 -->
+<div class="lesson-card" id="event">
+  <span class="number">16</span><h2>事件处理 — 让页面动起来</h2>
+  <div class="desc">
+    用 <code>addEventListener</code> 监听用户的点击、输入等操作，执行对应的函数。
+  </div>
+  <div class="code-block"><span class="kw">const</span> btn = <span class="builtin">document</span>.<span class="fn">querySelector</span>(<span class="str">"#btn"</span>);
+
+btn.<span class="fn">addEventListener</span>(<span class="str">"click"</span>, () => {
+  <span class="builtin">console</span>.<span class="fn">log</span>(<span class="str">"按钮被点击了！"</span>);
+});
+
+<span class="cmt">// 常见事件：click / input / submit / mouseover / keydown</span>
+<span class="kw">const</span> input = <span class="builtin">document</span>.<span class="fn">querySelector</span>(<span class="str">"input"</span>);
+input.<span class="fn">addEventListener</span>(<span class="str">"input"</span>, (e) => {
+  <span class="builtin">console</span>.<span class="fn">log</span>(<span class="str">`当前输入：<span class="var">${e.<span class="prop">target</span>.<span class="prop">value</span>}</span>`</span>);
+});</div>
+</div>
+
+<!-- 17. 定时器 -->
+<div class="lesson-card" id="timer">
+  <span class="number">17</span><h2>定时器 — <code>setTimeout</code> / <code>setInterval</code></h2>
+  <div class="desc">
+    <code>setTimeout</code> 延迟执行一次，<code>setInterval</code> 每隔一段时间重复执行。
+  </div>
+  <div class="code-block"><span class="cmt">// 2 秒后执行一次</span>
+<span class="builtin">setTimeout</span>(() => {
+  <span class="builtin">alert</span>(<span class="str">"时间到！"</span>);
+}, <span class="num">2000</span>);
+
+<span class="cmt">// 每隔 1 秒执行一次</span>
+<span class="kw">const</span> timer = <span class="builtin">setInterval</span>(() => {
+  <span class="builtin">console</span>.<span class="fn">log</span>(<span class="str">"tick"</span>);
+}, <span class="num">1000</span>);
+
+<span class="cmt">// 停止计时器</span>
+<span class="builtin">clearInterval</span>(timer);</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="section-title">🧰 实用工具</h2>
+
+<!-- 18. Math -->
+<div class="lesson-card" id="math">
+  <span class="number">18</span><h2>Math 对象 — 数学运算</h2>
+  <div class="desc">
+    生成随机数、取整、求最大/最小值等常用数学功能。
+  </div>
+  <div class="code-block"><span class="builtin">Math</span>.<span class="fn">random</span>();            <span class="cmt">// 0~1 之间的随机小数</span>
+<span class="builtin">Math</span>.<span class="fn">floor</span>(<span class="num">3.9</span>);          <span class="cmt">// → 3（向下取整）</span>
+<span class="builtin">Math</span>.<span class="fn">round</span>(<span class="num">3.5</span>);          <span class="cmt">// → 4（四舍五入）</span>
+<span class="builtin">Math</span>.<span class="fn">max</span>(<span class="num">1</span>, <span class="num">5</span>, <span class="num">3</span>);         <span class="cmt">// → 5</span>
+<span class="builtin">Math</span>.<span class="fn">min</span>(<span class="num">1</span>, <span class="num">5</span>, <span class="num">3</span>);         <span class="cmt">// → 1</span>
+
+<span class="cmt">// 生成 1~100 的随机整数</span>
+<span class="kw">const</span> r = <span class="builtin">Math</span>.<span class="fn">floor</span>(<span class="builtin">Math</span>.<span class="fn">random</span>() * <span class="num">100</span>) + <span class="num">1</span>;</div>
+</div>
+
+<!-- 19. JSON -->
+<div class="lesson-card" id="json">
+  <span class="number">19</span><h2>JSON — 数据交换格式</h2>
+  <div class="desc">
+    前后端通信、本地存储都离不开 JSON。<code>stringify</code> 把对象变字符串，<code>parse</code> 把字符串变回对象。
+  </div>
+  <div class="code-block"><span class="kw">const</span> user = { name: <span class="str">"小明"</span>, age: <span class="num">18</span> };
+
+<span class="cmt">// 对象 → JSON 字符串</span>
+<span class="kw">const</span> jsonStr = <span class="builtin">JSON</span>.<span class="fn">stringify</span>(user);
+<span class="cmt">// → '{"name":"小明","age":18}'</span>
+
+<span class="cmt">// JSON 字符串 → 对象</span>
+<span class="kw">const</span> obj = <span class="builtin">JSON</span>.<span class="fn">parse</span>(jsonStr);
+<span class="cmt">// → { name: "小明", age: 18 }</span></div>
+</div>
+
+<!-- 20. 解构赋值 -->
+<div class="lesson-card" id="destruct">
+  <span class="number">20</span><h2>解构赋值 — 快速取值</h2>
+  <div class="desc">
+    从数组或对象中「拆包」取出值，一次性赋给多个变量。代码更简洁。
+  </div>
+  <div class="code-block"><span class="cmt">// 对象解构</span>
+<span class="kw">const</span> user = { name: <span class="str">"小明"</span>, age: <span class="num">18</span>, city: <span class="str">"北京"</span> };
+<span class="kw">const</span> { name, age } = user;
+<span class="cmt">// name → "小明", age → 18</span>
+
+<span class="cmt">// 重命名 + 默认值</span>
+<span class="kw">const</span> { name: <span class="prop">userName</span>, country = <span class="str">"中国"</span> } = user;
+
+<span class="cmt">// 数组解构</span>
+<span class="kw">const</span> colors = [<span class="str">"红"</span>, <span class="str">"绿"</span>, <span class="str">"蓝"</span>];
+<span class="kw">const</span> [first, second] = colors;
+<span class="cmt">// first → "红", second → "绿"</span></div>
+</div>
+
+<!-- 21. 展开运算符 -->
+<div class="lesson-card" id="spread">
+  <span class="number">21</span><h2>展开运算符 <code>...</code></h2>
+  <div class="desc">
+    把数组或对象「展开」，常用于复制、合并、传参。非常实用！
+  </div>
+  <div class="code-block"><span class="cmt">// 数组展开</span>
+<span class="kw">const</span> a = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>];
+<span class="kw">const</span> b = [...a, <span class="num">4</span>, <span class="num">5</span>];   <span class="cmt">// → [1, 2, 3, 4, 5]</span>
+
+<span class="cmt">// 对象展开（复制 + 覆盖）</span>
+<span class="kw">const</span> base = { x: <span class="num">0</span>, y: <span class="num">0</span> };
+<span class="kw">const</span> point = { ...base, x: <span class="num">5</span> };  <span class="cmt">// → { x: 5, y: 0 }</span>
+
+<span class="cmt">// 函数传参</span>
+<span class="kw">const</span> nums = [<span class="num">3</span>, <span class="num">5</span>, <span class="num">1</span>];
+<span class="builtin">Math</span>.<span class="fn">max</span>(...nums);   <span class="cmt">// → 5（等同 Math.max(3,5,1)）</span></div>
+</div>
+
+<!-- 22. 异常处理 -->
+<div class="lesson-card" id="try">
+  <span class="number">22</span><h2>异常处理 <code>try / catch</code></h2>
+  <div class="desc">
+    防止程序因为一个错误就崩溃。把可能出错的代码放在 <code>try</code> 里，出错时执行 <code>catch</code>。
+  </div>
+  <div class="code-block"><span class="kw">try</span> {
+  <span class="cmt">// 可能出错的代码</span>
+  <span class="builtin">JSON</span>.<span class="fn">parse</span>(<span class="str">"这不是 JSON"</span>);
+} <span class="kw">catch</span> (error) {
+  <span class="builtin">console</span>.<span class="fn">error</span>(<span class="str">"解析失败："</span>, error.<span class="prop">message</span>);
+} <span class="kw">finally</span> {
+  <span class="builtin">console</span>.<span class="fn">log</span>(<span class="str">"无论如何都会执行"</span>);
+}</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="section-title">🎮 互动练手区</h2>
+
+<div class="playground">
+  <h3>👇 试试点击按钮看效果（预置了 3 个小功能）</h3>
+
+  <button id="demoGreet">👋 打招呼</button>
+  <button id="demoRandom">🎲 随机颜色</button>
+  <button id="demoCalc">🧮 计算总和</button>
+  <button class="secondary" id="demoClear">清空</button>
+
+  <div class="output" id="playgroundOutput">等待你的操作……</div>
+</div>
+
+<div class="playground">
+  <h3>✏️ 在下方输入你的名字，点击按钮</h3>
+  <input type="text" id="nameInput" placeholder="输入你的名字" style="padding:8px 12px;border:1px solid #ccc;border-radius:6px;font-size:1rem;width:200px;margin-right:8px;">
+  <button id="demoName">📝 显示问候</button>
+  <div class="output" id="nameOutput">等待输入……</div>
+</div>
+
+<div class="tip">
+  🎯 <strong>下一步建议</strong>：学完这些基础知识后，可以尝试：<br>
+  1️⃣ 写一个「待办清单」小应用（增删改）<br>
+  2️⃣ 用 <code>fetch</code> 请求一个公开 API 展示数据<br>
+  3️⃣ 学一点 <strong>Vue / React</strong> 框架做完整项目
+</div>
+
+</main>
+
+<footer>
+  JavaScript 入门教程 · 适合完全零基础 · 动手试试比光看学得快 🚀
+</footer>
+
+</div>
+
+<!-- ==================== JS 交互脚本 ==================== -->
+<script>
+(function() {
+  const output = document.getElementById('playgroundOutput');
+  const clearBtn = document.getElementById('demoClear');
+
+  // 1. 打招呼
+  document.getElementById('demoGreet').addEventListener('click', function() {
+    const now = new Date();
+    const hour = now.getHours();
+    let greet;
+    if (hour < 12) greet = '早上好';
+    else if (hour < 18) greet = '下午好';
+    else greet = '晚上好';
+    output.textContent = `👋 ${greet}！欢迎学习 JavaScript！\n当前时间：${now.toLocaleString()}`;
+  });
+
+  // 2. 随机颜色
+  document.getElementById('demoRandom').addEventListener('click', function() {
+    const r = Math.floor(Math.random() * 256);
+    const g = Math.floor(Math.random() * 256);
+    const b = Math.floor(Math.random() * 256);
+    const color = `rgb(${r}, ${g}, ${b})`;
+    output.textContent = `🎲 随机颜色：${color}`;
+    output.style.backgroundColor = color;
+    output.style.color = (r + g + b) > 400 ? '#333' : '#fff';
+  });
+
+  // 3. 计算总和
+  document.getElementById('demoCalc').addEventListener('click', function() {
+    const nums = [12, 45, 7, 33, 28, 19];
+    const sum = nums.reduce((a, b) => a + b, 0);
+    const avg = (sum / nums.length).toFixed(1);
+    output.textContent =
+      `🧮 数组：[${nums.join(', ')}]\n总和：${sum} ｜ 平均：${avg}\n最大值：${Math.max(...nums)} ｜ 最小值：${Math.min(...nums)}`;
+    output.style.backgroundColor = '';
+    output.style.color = '';
+  });
+
+  // 清空
+  clearBtn.addEventListener('click', function() {
+    output.textContent = '已清空，等待你的操作……';
+    output.style.backgroundColor = '';
+    output.style.color = '';
+  });
+
+  // 互动名字
+  document.getElementById('demoName').addEventListener('click', function() {
+    const input = document.getElementById('nameInput');
+    const name = input.value.trim() || '朋友';
+    const nameOut = document.getElementById('nameOutput');
+    const now = new Date();
+    const hour = now.getHours();
+    let greet;
+    if (hour < 6) greet = '凌晨好';
+    else if (hour < 12) greet = '早上好';
+    else if (hour < 14) greet = '中午好';
+    else if (hour < 18) greet = '下午好';
+    else greet = '晚上好';
+
+    nameOut.textContent = `${greet}，${name}！🎉\n欢迎来到 JavaScript 的世界！\n（当前时间：${now.toLocaleString()}）`;
+
+    // 用模板字符串展示一下知识点
+    console.log(`[模板字符串示例] ${greet}，${name}！`);
+  });
+})();
+</script>
+
+</body>
+</html>
